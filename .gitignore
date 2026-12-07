@@ -1,0 +1,9 @@
+data/
+.env
+*.db
+*.db-*
+__pycache__/
+*.pyc
+users.json
+sync.key
+*.bak*

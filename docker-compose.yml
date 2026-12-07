@@ -1,0 +1,12 @@
+services:
+  bleboo:
+    build: .
+    container_name: bleboo-server
+    restart: unless-stopped
+    ports: ["8103:8103"]
+    volumes: ["bleboo-data:/data"]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8103/health')"]
+      interval: 30s
+volumes:
+  bleboo-data:
